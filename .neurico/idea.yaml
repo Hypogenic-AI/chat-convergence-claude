@@ -1,0 +1,27 @@
+idea:
+  title: Convergence or divergence in long chats?
+  domain: nlp
+  hypothesis: 'In very long conversations, do large language models become more similar
+    or less similar to each other in their responses as the conversation progresses
+    (e.g., by the 10th or 100th response), and are these similarities or divergences
+    more stable when measured by tokens or by aggregate statistics such as perplexity?
+
+    '
+  background:
+    description: 'LLMs get different and often weird in very long conversations. LLMs
+      are also noticeably a lot like each other, even ones that try to have a different
+      persona, e.g., Grok. My question is: do LLMs act more similar to each other
+      or less similar to each other by the 10th response? By the 100th? Or are the
+      statistics more stable when measuring by tokens? Or even by a sum or perplexities?
+      (i.e. more complex text counts as ''more'' conversation history)
+
+      '
+  metadata:
+    author: Ari Holtzman
+    source: IdeaHub
+    source_url: https://hypogenic.ai/ideahub/idea/0nUqdXnHxS38I5Vi5ikM
+    idea_id: convergence_or_divergence_in_l_20260320_020325_dada97b1
+    created_at: '2026-03-20T02:03:25.652603'
+    status: submitted
+    github_repo_name: chat-convergence-claude
+    github_repo_url: https://github.com/Hypogenic-AI/chat-convergence-claude
