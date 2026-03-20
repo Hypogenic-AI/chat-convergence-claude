@@ -1,0 +1,8 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We present the first systematic study of inter-model similarity trajectories in multi-turn LLM conversations. Across 32 parallel conversations spanning 8 topics and 4 GPT-family models, we find that LLMs \textbf{diverge}---they become less similar to each other as conversations deepen. The divergence is primarily lexical (up to 34\% \bleu decline) rather than semantic (3.6\% cosine decline), strongest for structured tasks like coding ($\rho = -0.592$ for \jaccard) and reasoning ($\rho = -0.514$ for cosine), and best captured when conversation depth is indexed by cumulative perplexity rather than turn count or token count.
+
+These findings challenge the assumption that modern LLMs are interchangeable in extended interactions. Model choice matters more, not less, as conversations progress---particularly for tasks requiring structured problem-solving. For researchers studying multi-turn dynamics, we recommend perplexity-weighted depth indexing, which explains 2--3$\times$ more variance in similarity trajectories than the standard turn-based approach. For practitioners, our results suggest that model selection and evaluation should account for conversation length: models that appear similar in short exchanges may behave quite differently after 10 or 20 turns.
+
+Future work should extend this analysis to cross-family comparisons (GPT vs.\ Claude vs.\ Gemini vs.\ open-source models), longer conversations (50--100 turns), and naturalistic settings where users adapt their messages to each model's responses.

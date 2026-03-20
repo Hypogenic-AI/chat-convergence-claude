@@ -1,0 +1,150 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{LLMs Diverge Over Conversation Depth}
+\label{sec:main_result}
+
+All three content-based similarity metrics show statistically significant \emph{decreasing} similarity as conversations progress (\tabref{tab:main_trends}). \jaccard overlap exhibits the strongest monotonic trend ($\rho = -0.185$, $p < 0.0001$), followed by \bleu ($\rho = -0.129$, $p = 0.0001$) and cosine similarity ($\rho = -0.123$, $p = 0.0001$). Bootstrap 95\% confidence intervals for all regression slopes exclude zero, confirming that the divergence trend is robust to resampling.
+
+\begin{table}[t]
+    \centering
+    \caption{Spearman correlations between inter-model similarity and conversation depth (turn-indexed). All content-based metrics show significant divergence. Bootstrap 95\% CIs for regression slopes exclude zero for all metrics.}
+    \begin{tabular}{@{}lccc@{}}
+        \toprule
+        \textbf{Metric} & \textbf{Spearman $\rho$} & \textbf{$p$-value} & \textbf{Slope 95\% CI} \\
+        \midrule
+        Cosine similarity & $-0.123$ & $0.0001$ & $[-0.004, -0.001]$ \\
+        \jaccard overlap  & $\mathbf{-0.185}$ & $< 0.0001$ & $[-0.003, -0.002]$ \\
+        \bleu score       & $-0.129$ & $0.0001$ & $[-0.002, -0.001]$ \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:main_trends}
+\end{table}
+
+\subsection{The Divergence Is Primarily Lexical}
+\label{sec:lexical}
+
+Comparing early turns (1--5) to late turns (16--20) reveals that lexical metrics diverge far more than semantic ones (\tabref{tab:early_late}). \bleu score drops by 34.0\% (Cohen's $d = 0.425$, medium effect) and \jaccard overlap by 15.9\% ($d = 0.505$, medium effect), while cosine similarity decreases only 3.6\% ($d = 0.175$, small effect; $p = 0.056$, marginal). This pattern suggests that models increasingly use \emph{different words and phrases} to express \emph{similar ideas}---their semantic content remains somewhat aligned, but their surface realizations drift apart.
+
+Notably, the length ratio \emph{increases} by 8.7\%, indicating that models converge in how much they write even as the content of that writing diverges. This structural convergence likely reflects a shared learned prior on ``appropriate response length'' acquired through RLHF-style training.
+
+\begin{table}[t]
+    \centering
+    \caption{Early (turns 1--5) vs.\ late (turns 16--20) inter-model similarity. Lexical metrics (\jaccard, \bleu) show medium-effect divergence; semantic similarity (cosine) shows a small effect. Length ratio \emph{converges}. Best divergence effect sizes in \textbf{bold}.}
+    \begin{tabular}{@{}lcccc@{}}
+        \toprule
+        \textbf{Metric} & \textbf{Early} & \textbf{Late} & \textbf{$\Delta$\%} & \textbf{Cohen's $d$} \\
+        \midrule
+        Cosine similarity & 0.769 & 0.742 & $-3.6$ & 0.175 \\
+        \jaccard overlap  & 0.197 & 0.166 & $-15.9$ & \textbf{0.505} \\
+        \bleu score       & 0.064 & 0.042 & $-34.0$ & 0.425 \\
+        Length ratio       & 0.713 & 0.775 & $+8.7$ & 0.396 \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:early_late}
+\end{table}
+
+\subsection{Perplexity-Indexed Depth Is Most Informative}
+\label{sec:ppl_index}
+
+\Tabref{tab:r2} compares the three depth-indexing approaches. Cumulative perplexity consistently explains the most variance in similarity trajectories, outperforming turn count by 2--3$\times$ and token count by 2--6$\times$ across all metrics. For cosine similarity, perplexity indexing achieves $R^2 = 0.065$ compared to $R^2 = 0.009$ for turns and $R^2 = 0.0002$ for tokens---a 7$\times$ improvement over the turn-based baseline.
+
+This result confirms the intuition that perplexity weights turns by their informational complexity. A turn with a dense technical response contributes more ``effective depth'' than a short acknowledgment, and cumulative perplexity captures this distinction while raw turn or token counts do not.
+
+\begin{table}[t]
+    \centering
+    \caption{$R^2$ of linear fits for three depth-indexing approaches. Cumulative perplexity (\textbf{bold}) explains the most variance across all similarity metrics.}
+    \begin{tabular}{@{}lccc@{}}
+        \toprule
+        \textbf{Metric} & \textbf{Turn} & \textbf{Token} & \textbf{Perplexity} \\
+        \midrule
+        Cosine similarity & 0.009 & 0.0002 & \textbf{0.065} \\
+        \jaccard overlap  & 0.048 & 0.031  & \textbf{0.135} \\
+        \bleu score       & 0.033 & 0.022  & \textbf{0.076} \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:r2}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/three_way_comparison.png}
+    \caption{Inter-model similarity trajectories under three depth-indexing approaches: turn count, cumulative tokens, and cumulative perplexity. Perplexity-indexed curves show the clearest and most monotonic divergence trends across all metrics, while token-indexed curves exhibit substantial noise.}
+    \label{fig:three_way}
+\end{figure}
+
+\subsection{Divergence Varies by Topic}
+\label{sec:topics}
+
+\Tabref{tab:topics} breaks down convergence and divergence by conversation topic. Structured tasks drive the strongest divergence: coding exhibits $\rho = -0.443$ ($p < 0.001$) for cosine similarity and $\rho = -0.592$ ($p < 0.001$) for \jaccard overlap, while reasoning shows $\rho = -0.514$ ($p < 0.001$) for cosine. At the other extreme, open-ended discussion shows slight \emph{convergence} ($\rho = +0.341$, $p < 0.001$ for \bleu), likely because models draw on overlapping training data for factual claims.
+
+This pattern suggests that divergence tracks a creativity--knowledge axis: tasks with multiple valid solution approaches (coding, reasoning) produce the largest separation between models, while tasks relying on shared factual knowledge produce mild convergence.
+
+\begin{table}[t]
+    \centering
+    \caption{Spearman correlations by topic. Negative values indicate divergence; positive values indicate convergence. Significance: $^{***}p < 0.001$, $^{**}p < 0.01$, $^{*}p < 0.05$. Topics are sorted by strength of divergence.}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lcccl@{}}
+        \toprule
+        \textbf{Topic} & \textbf{Cosine $\rho$} & \textbf{\jaccard $\rho$} & \textbf{\bleu $\rho$} & \textbf{Pattern} \\
+        \midrule
+        Reasoning       & $-0.514^{***}$ & $-0.531^{***}$ & $-0.474^{***}$ & Strong divergence \\
+        Coding          & $-0.443^{***}$ & $\mathbf{-0.592^{***}}$ & $-0.532^{***}$ & Strong divergence \\
+        Debate          & $-0.251^{**}$  & $-0.111$       & $-0.244^{*}$   & Moderate divergence \\
+        Philosophy      & $-0.164$       & $-0.308^{**}$  & $-0.187^{*}$   & Moderate divergence \\
+        Creative writing & $-0.037$      & $-0.127$       & $+0.120$       & No clear trend \\
+        Science explain & $+0.080$       & $-0.218$       & $-0.067$       & Mixed \\
+        Historical      & $+0.020$       & $-0.074$       & $+0.066$       & No clear trend \\
+        Open discussion & $+0.123$       & $+0.184$       & $+0.341^{***}$ & Slight convergence \\
+        \bottomrule
+    \end{tabular}
+    }
+    \label{tab:topics}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/topic_metric_heatmap.png}
+    \caption{Heatmap of Spearman $\rho$ values across topics (rows) and similarity metrics (columns). Structured tasks (coding, reasoning) cluster at the divergent end (dark) while open-ended discussion leans convergent (light).}
+    \label{fig:topic_heatmap}
+\end{figure}
+
+\subsection{Model Pair Analysis}
+\label{sec:pairs}
+
+\Tabref{tab:pairs} reports per-pair cosine similarity trends. The most architecturally distant pair---\gptfomini vs.\ \gptthree---shows the only individually significant divergence ($\rho = -0.168$, $p = 0.034$). The closest pair---\gptfour vs.\ \gptfo---shows essentially no trend ($\rho = -0.054$, $p = 0.498$). This gradient from strong to weak divergence tracks the expected architectural distance between models: more dissimilar architectures produce more divergent conversation trajectories.
+
+\begin{table}[t]
+    \centering
+    \caption{Per-pair Spearman $\rho$ for cosine similarity over turns. Pairs are sorted by divergence strength. The most architecturally distant pairs show the strongest divergence.}
+    \begin{tabular}{@{}lcc@{}}
+        \toprule
+        \textbf{Model Pair} & \textbf{$\rho$} & \textbf{$p$-value} \\
+        \midrule
+        \gptfomini vs.\ \gptthree & $\mathbf{-0.168}$ & $0.034^{*}$ \\
+        \gptfo vs.\ \gptthree     & $-0.147$ & $0.064$ \\
+        \gptfour vs.\ \gptthree   & $-0.132$ & $0.095$ \\
+        \gptfo vs.\ \gptfomini    & $-0.142$ & $0.072$ \\
+        \gptfour vs.\ \gptfomini  & $-0.084$ & $0.290$ \\
+        \gptfour vs.\ \gptfo      & $-0.054$ & $0.498$ \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:pairs}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{figures/similarity_over_turns.png}
+        \caption{Similarity trajectories per topic.}
+        \label{fig:sim_turns}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{figures/model_pair_similarity.png}
+        \caption{Per-pair semantic similarity.}
+        \label{fig:pair_sim}
+    \end{subfigure}
+    \caption{\figleft Per-topic inter-model similarity over turns, showing consistent downward trends especially for coding and reasoning topics. \figright Per-pair cosine similarity over turns, showing that architecturally distant pairs diverge faster.}
+    \label{fig:similarity_panels}
+\end{figure}

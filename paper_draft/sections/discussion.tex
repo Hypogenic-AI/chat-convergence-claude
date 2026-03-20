@@ -1,0 +1,35 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\para{Divergence contradicts the mode collapse narrative.}
+A natural prior hypothesis---motivated by extensive evidence of within-model mode collapse~\citep{zhang2025verbalized,shumailov2024collapse}---is that shared training paradigms (RLHF, instruction tuning) should pull different models toward a common attractor in extended conversations. Our results reject this hypothesis. While each individual model may become less diverse internally over turns, different models collapse toward \emph{different} stereotypical patterns. The divergence is not uniform: it is strongest where multiple valid solution paths exist (coding, reasoning) and weakest where factual consensus constrains outputs (open discussion). This suggests that RLHF-induced mode collapse narrows each model's output distribution around a model-specific mode, rather than around a shared mode.
+
+\para{The lexical--semantic dissociation.}
+A striking finding is that lexical divergence (34\% \bleu decline) far exceeds semantic divergence (3.6\% cosine decline). Models increasingly choose different words, phrases, and structural patterns to express similar underlying ideas. This dissociation has practical implications: for applications where surface form matters (creative writing, user-facing text), model choice becomes increasingly consequential over conversation length. For applications where only semantic content matters (information retrieval, factual QA), the divergence is more modest.
+
+\para{Why perplexity-weighted indexing works.}
+Cumulative perplexity outperforms both turn count and token count as an index of conversation depth because it implicitly weights turns by their informational complexity. A response that introduces novel technical content (high perplexity) contributes more ``effective depth'' than a response that restates known information (low perplexity). This weighting naturally captures the observation that divergence accelerates after substantive exchanges and plateaus during routine turns. We note that our use of GPT-2 perplexity is a pragmatic choice---it provides a consistent, model-agnostic reference point, even though GPT-2's language model may not perfectly reflect the difficulty of text for modern LLMs.
+
+\para{Structural convergence amid content divergence.}
+The 8.7\% increase in length ratio (models becoming more similar in response length) even as content diverges is noteworthy. It suggests that RLHF training instills a robust prior on ``appropriate response length'' that persists across conversation depth, even when content-level outputs increasingly differ. This represents a form of behavioral convergence at the structural level that coexists with content-level divergence.
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+\para{Within-family comparison.}
+All four models belong to the OpenAI GPT family. Cross-family comparisons (GPT vs.\ Claude vs.\ Gemini vs.\ Llama) would provide substantially stronger evidence. The divergence we observe within one family is likely a \emph{lower bound} on cross-family divergence; models from different providers, trained on different data with different alignment procedures, would plausibly diverge faster.
+
+\para{Conversation length.}
+Our 20-turn conversations capture early and mid-conversation dynamics but may miss late-stage patterns. Whether divergence continues monotonically, plateaus, or eventually reverses at turn 50 or 100 remains an open question.
+
+\para{Controlled prompts.}
+We use identical user messages across models. In practice, users adapt their messages based on model responses (a phenomenon sometimes called ``co-adaptation''), which could amplify or dampen divergence. Our setup isolates model-driven divergence from user-driven divergence.
+
+\para{Perplexity model choice.}
+Using GPT-2 (124M parameters) to compute perplexity of GPT-4-class model outputs is admittedly imperfect. A more principled approach would use each model's own log-probabilities, where available, or a larger reference model.
+
+\para{Stochastic variation.}
+Each conversation was generated once at $T = 1.0$. Running multiple replications with different random seeds would allow us to quantify how much of the observed divergence is deterministic (reflecting model differences) versus stochastic (reflecting sampling noise). Temperature ablations ($T = 0, 0.5, 1.0$) would further isolate these effects.
+
+\para{Single embedding model.}
+We rely on \textsc{all-MiniLM-L6-v2} for semantic similarity. Larger or more recent embedding models might capture finer-grained semantic distinctions.

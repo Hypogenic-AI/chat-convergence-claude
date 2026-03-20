@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "stages": {
+    "resource_finder": {
+      "success": true,
+      "completion_marker": "/workspaces/chat-convergence-claude/.resource_finder_complete",
+      "outputs": {
+        "literature_review": "/workspaces/chat-convergence-claude/literature_review.md",
+        "resources_catalog": "/workspaces/chat-convergence-claude/resources.md",
+        "papers_dir": "/workspaces/chat-convergence-claude/papers",
+        "datasets_dir": "/workspaces/chat-convergence-claude/datasets",
+        "code_dir": "/workspaces/chat-convergence-claude/code"
+      },
+      "log_file": "/workspaces/chat-convergence-claude/logs/resource_finder_claude.log",
+      "transcript_file": "/workspaces/chat-convergence-claude/logs/resource_finder_claude_transcript.jsonl",
+      "elapsed_time": 1320.1356840133667
+    },
+    "experiment_runner": {
+      "success": true,
+      "return_code": 0,
+      "elapsed_time": 8168.968467235565,
+      "log_file": "/workspaces/chat-convergence-claude/logs/execution_claude.log",
+      "transcript_file": "/workspaces/chat-convergence-claude/logs/execution_claude_transcript.jsonl"
+    }
+  },
+  "work_dir": "/workspaces/chat-convergence-claude"
+}

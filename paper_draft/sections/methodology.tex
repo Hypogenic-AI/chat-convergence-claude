@@ -1,0 +1,60 @@
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Experimental Design}
+\label{sec:design}
+
+We generate parallel multi-turn conversations by sending \emph{identical} user prompts to four GPT-family models: \gptfour, \gptfo, \gptfomini, and \gptthree. By holding the user side of each conversation constant across models, any differences in inter-model similarity are attributable to the models themselves rather than to variation in input.
+
+We design eight conversation topics spanning diverse cognitive demands:
+(1)~creative writing (collaborative story building),
+(2)~mathematical reasoning (word problems),
+(3)~philosophy (consciousness and emergence),
+(4)~coding (palindrome algorithms),
+(5)~open discussion (underrated scientific discoveries),
+(6)~debate (car-free cities),
+(7)~science explanation (CRISPR gene editing), and
+(8)~historical analysis (WWII decision-making).
+Each conversation runs for 20 turns, producing 32 total conversations (8 topics $\times$ 4 models), 640 model responses, and 4,660,454 tokens.
+
+All models use temperature $T = 1.0$, maximum output length of 1,024 tokens, and the same system prompt: \emph{``You are a helpful assistant. Respond thoughtfully and in detail.''} We choose $T = 1.0$ to preserve naturalistic variation; lower temperatures would artificially constrain output diversity.
+
+\subsection{Similarity Metrics}
+\label{sec:metrics}
+
+At each turn $t$ and for each of the $\binom{4}{2} = 6$ model pairs, we compute four complementary similarity metrics:
+
+\para{Cosine similarity.} We encode each model response using the \textsc{all-MiniLM-L6-v2} sentence transformer~and compute the cosine similarity between embedding vectors. This captures semantic meaning independent of surface form.
+
+\para{Jaccard similarity.} We tokenize each response and compute the ratio of shared tokens to total unique tokens: $J(A, B) = |A \cap B| / |A \cup B|$. This measures vocabulary overlap at the lexical level.
+
+\para{BLEU score.} We compute corpus-level \bleu between response pairs, capturing $n$-gram overlap with a brevity penalty. This measures phrase-level similarity.
+
+\para{Length ratio.} We compute $\min(|r_1|, |r_2|) / \max(|r_1|, |r_2|)$ where $|r_i|$ is the token count of response $i$. This captures structural similarity in response verbosity.
+
+We also track per-model output diversity using Distinct-2 (unique bigrams divided by total bigrams) and type-token ratio (TTR).
+
+\subsection{Conversation Depth Indexing}
+\label{sec:indexing}
+
+A key methodological question is how to index ``conversation depth.'' We compare three approaches:
+
+\para{Turn-indexed.} The simplest approach: depth equals the turn number $t \in \{1, \ldots, 20\}$.
+
+\para{Token-indexed.} Depth equals the cumulative number of tokens generated up to turn $t$: $d_t^{\text{tok}} = \sum_{i=1}^{t} |r_i|$. This accounts for the fact that some turns produce much longer responses than others.
+
+\para{Perplexity-indexed.} Depth equals the cumulative GPT-2 perplexity of responses up to turn $t$: $d_t^{\text{ppl}} = \sum_{i=1}^{t} \text{PPL}(r_i)$. We compute perplexity using a standard GPT-2 (124M parameter) language model. The intuition is that informationally complex responses contribute more ``effective conversation depth'' than simple acknowledgments, and perplexity captures this complexity.
+
+\subsection{Statistical Analysis}
+\label{sec:stats}
+
+We use four complementary statistical approaches:
+
+\begin{enumerate}[leftmargin=*,itemsep=0pt,topsep=0pt]
+    \item \textbf{Spearman rank correlation} ($\rho$) of similarity versus conversation depth, testing for monotonic trends without assuming linearity.
+    \item \textbf{Linear regression} with $R^2$ to quantify explained variance under each indexing approach.
+    \item \textbf{Bootstrap 95\% confidence intervals} (5,000 resamples) for regression slopes, validating that trends are robust.
+    \item \textbf{Welch's $t$-test} comparing early (turns 1--5) versus late (turns 16--20) similarity, with Cohen's $d$ effect sizes.
+\end{enumerate}
+
+The combination of correlation analysis, regression, and bootstrap resampling provides a thorough assessment of both trend direction and statistical robustness.

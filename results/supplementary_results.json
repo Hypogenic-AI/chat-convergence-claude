@@ -1,0 +1,136 @@
+{
+  "r2_comparison": {
+    "cosine_sim": {
+      "turn": 0.00913591659800072,
+      "avg_cumulative_tokens": 0.00024243878081790123,
+      "cum_ppl": 0.06539222258519656
+    },
+    "jaccard": {
+      "turn": 0.04833286530135902,
+      "avg_cumulative_tokens": 0.031257411665952035,
+      "cum_ppl": 0.13537194869259525
+    },
+    "bleu": {
+      "turn": 0.033402990263686566,
+      "avg_cumulative_tokens": 0.02157932337168192,
+      "cum_ppl": 0.0754545826502476
+    }
+  },
+  "effect_sizes": {
+    "cosine_sim": {
+      "early_mean": 0.7694475207477808,
+      "late_mean": 0.7420617538193862,
+      "cohens_d": 0.17469404252901646,
+      "direction": "DIVERGENCE"
+    },
+    "jaccard": {
+      "early_mean": 0.19736005141259197,
+      "late_mean": 0.16605050124388368,
+      "cohens_d": 0.504604624190825,
+      "direction": "DIVERGENCE"
+    },
+    "bleu": {
+      "early_mean": 0.06371326393507068,
+      "late_mean": 0.04205226476228626,
+      "cohens_d": 0.42489635665686526,
+      "direction": "DIVERGENCE"
+    },
+    "length_ratio": {
+      "early_mean": 0.7130999651068533,
+      "late_mean": 0.7746542801522127,
+      "cohens_d": -0.3957755175119955,
+      "direction": "CONVERGENCE"
+    }
+  },
+  "bootstrap_slopes": {
+    "cosine_sim": {
+      "mean_slope": -0.0023901756471766257,
+      "ci_lower": -0.004018291001866611,
+      "ci_upper": -0.0008051094889136589
+    },
+    "jaccard": {
+      "mean_slope": -0.0021976734790241986,
+      "ci_lower": -0.002849195538427275,
+      "ci_upper": -0.001521101572957274
+    },
+    "bleu": {
+      "mean_slope": -0.0013920314045826228,
+      "ci_lower": -0.0019604327005772314,
+      "ci_upper": -0.0008492939946380963
+    }
+  },
+  "topic_analysis": {
+    "coding": {
+      "rho": -0.4432364300872191,
+      "p": 3.9829273448753715e-07,
+      "direction": "DIVERGE"
+    },
+    "creative_writing": {
+      "rho": -0.037214504483979616,
+      "p": 0.6865529901404598,
+      "direction": "DIVERGE"
+    },
+    "debate": {
+      "rho": -0.25057210081926184,
+      "p": 0.005774310263894038,
+      "direction": "DIVERGE"
+    },
+    "historical_analysis": {
+      "rho": 0.020192623509244542,
+      "p": 0.8267231583064598,
+      "direction": "CONVERGE"
+    },
+    "open_discussion": {
+      "rho": 0.1228245529157354,
+      "p": 0.1813993541647764,
+      "direction": "CONVERGE"
+    },
+    "philosophy": {
+      "rho": -0.16379388408531834,
+      "p": 0.07384303442902232,
+      "direction": "DIVERGE"
+    },
+    "reasoning": {
+      "rho": -0.5143495685136875,
+      "p": 1.8651825867492473e-09,
+      "direction": "DIVERGE"
+    },
+    "science_explain": {
+      "rho": 0.08014468958937761,
+      "p": 0.3842170319620222,
+      "direction": "CONVERGE"
+    }
+  },
+  "pair_analysis": {
+    "gpt-4.1 vs gpt-3.5-turbo": {
+      "rho": -0.13237909724272914,
+      "p": 0.09517666074146407,
+      "direction": "DIVERGE"
+    },
+    "gpt-4.1 vs gpt-4o": {
+      "rho": -0.05397481362493831,
+      "p": 0.4978511851132841,
+      "direction": "DIVERGE"
+    },
+    "gpt-4.1 vs gpt-4o-mini": {
+      "rho": -0.08410684001381692,
+      "p": 0.29032450613651295,
+      "direction": "DIVERGE"
+    },
+    "gpt-4o vs gpt-3.5-turbo": {
+      "rho": -0.14671762381874537,
+      "p": 0.06412241816349797,
+      "direction": "DIVERGE"
+    },
+    "gpt-4o vs gpt-4o-mini": {
+      "rho": -0.14249350796983715,
+      "p": 0.07226144200288488,
+      "direction": "DIVERGE"
+    },
+    "gpt-4o-mini vs gpt-3.5-turbo": {
+      "rho": -0.16767393189138446,
+      "p": 0.03406306371282042,
+      "direction": "DIVERGE"
+    }
+  }
+}
